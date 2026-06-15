@@ -1,14 +1,15 @@
 {
   "name": "bitstream",
   "version": "1.0.0",
-  "description": "",
-  "main": "bitstream.js",
+  "description": "bitstream tool base on Denque,no boundary check.",
+  "main": "dist/BitStream.js",
+  "types": "dist/BitStream.d.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Reed",
+  "license": "MIT",
   "type": "module",
   "devDependencies": {
     "typescript": "^6.0.3"

@@ -11,6 +11,8 @@ export class BitStream {
     }
 
     public writeUint(value:number,len:number){
+        if(value === undefined)
+            value=0;
         for(let i=0;i<len;++i){
             this.q.push((value>>i)&1);
         }
@@ -49,6 +51,8 @@ export class BitStream {
     }
 
     public writeFloat(value:number){
+        if(value === undefined)
+            value=0;
         let buf = new Uint8Array(4);
         let v = new DataView(buf.buffer);
         v.setFloat32(0,value,true);
@@ -65,8 +69,11 @@ export class BitStream {
         return v.getFloat32(0,true);
     }
 
-    public GetByteArray(len:number):Uint8Array{
+    public readByteArray(_len?:number):Uint8Array{
         let buf = new Array();
+        let len = this.byteSize();
+        if(_len != undefined)
+            len=_len;
         while(len--)
             buf.push(this.readByte());
         return new Uint8Array(buf);
@@ -80,6 +87,12 @@ export class BitStream {
 
     public toByteArray():Uint8Array{
         let s = this.deepCopy();
-        return s.GetByteArray(s.byteSize());
+        return s.readByteArray(s.byteSize());
+    }
+
+    public writeByteArray(a:Uint8Array){
+        a.forEach(e => {
+            this.writeByte(e);
+        });
     }
 }
